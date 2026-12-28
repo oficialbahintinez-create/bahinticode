@@ -1,0 +1,29 @@
+name: Windows ornatgich
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ilova/**', '.github/workflows/ornatgich.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: ilova
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes electron-builder@26.18.0 --win nsis --x64 --publish never
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "Bahinticode $V" --notes "Windows 10 va 11 uchun ornatgich."
+          gh release upload "$V" out/Bahinticode-Setup.exe --clobber
