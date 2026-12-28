@@ -1,0 +1,20 @@
+{
+  "name": "bahinticode",
+  "productName": "Bahinticode",
+  "version": "2.1.0",
+  "description": "Bahinticode",
+  "author": "Bahinticode",
+  "license": "AGPL-3.0",
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "uz.bahinticode.app",
+    "productName": "Bahinticode",
+    "electronVersion": "45.8.2",
+    "directories": {"output": "out"},
+    "files": ["desktop/**", "LICENSE", "package.json"],
+    "electronLanguages": ["en-US", "ru"],
+    "npmRebuild": false,
+    "win": {"icon": "desktop/icon.ico", "target": "nsis"},
+    "nsis": {"oneClick": true, "perMachine": false, "artifactName": "Bahinticode-Setup.${ext}", "createDesktopShortcut": true, "createStartMenuShortcut": true, "runAfterFinish": true, "deleteAppDataOnUninstall": false}
+  }
+}
